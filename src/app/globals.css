@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  /* Redefining slate colors dynamically to resolve text contrast to black in light theme and light text in dark theme */
+  --color-slate-50: #f5f7ff;      
+  --color-slate-100: #eef1fc;     
+  --color-slate-200: #dbe0f5;     
+  --color-slate-300: #b8c1eb;     
+  --color-slate-400: #8c98d4;     
+  --color-slate-500: #6672be;     
+  --color-slate-600: var(--text-muted);     /* Body subtexts: charcoal in light, gray in dark */
+  --color-slate-700: var(--text-secondary); /* Main body text: near-black in light, light-gray in dark */
+  --color-slate-800: var(--text-primary);   /* Bold headings: black in light, white in dark */
+  --color-slate-900: var(--text-primary);   /* Main titles: black in light, white in dark */
+  --color-slate-950: #050614;     
+}
+
+:root {
+  --font-geist-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-geist-mono: "Geist Mono", SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  --background: #f5f7ff;
+  --foreground: #000000; /* Daytime text color: Black */
+  
+  --text-primary: #000000;   /* Daytime main text */
+  --text-secondary: #1a1a1a; /* Daytime sub-heading text */
+  --text-muted: #4a4a4a;     /* Daytime muted text */
+  
+  --card-bg: rgba(255, 255, 255, 0.8);
+  --card-border: rgba(99, 102, 241, 0.12);
+  
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(99, 102, 241, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(79, 70, 229, 0.04);
+
+  --accent-glow: radial-gradient(circle at 50% 50%, rgba(79, 70, 229, 0.15), transparent 60%);
+}
+
+.dark {
+  --background: #050614;
+  --foreground: #f4f4f5; /* Dark mode text: white/light gray */
+  
+  --text-primary: #f4f4f5;
+  --text-secondary: #e4e4e7;
+  --text-muted: #a1a1aa;
+  
+  --card-bg: rgba(16, 20, 56, 0.75);
+  --card-border: rgba(99, 102, 241, 0.12);
+  
+  --glass-bg: rgba(16, 20, 56, 0.6);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+
+  --accent-glow: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.15), transparent 60%);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  transition: background-color 0.30s ease, color 0.30s ease;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Glassmorphism helpers */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+}
+
+.glass-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 20px 0 rgba(0, 0, 0, 0.02);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(99, 102, 241, 0.3);
+  box-shadow: 0 10px 30px 0 rgba(99, 102, 241, 0.06);
+}
+
+/* Grid & Dots backgrounds */
+.bg-grid-dots {
+  background-image: radial-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Dark mode specific dots brightness */
+.dark .bg-grid-dots {
+  background-image: radial-gradient(rgba(129, 140, 248, 0.07) 1px, transparent 1px);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.25);
+  border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(75, 85, 99, 0.4);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.45);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(75, 85, 99, 0.6);
+}
+
+/* Shimmer animation for loading states */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(156, 163, 175, 0.1) 25%, 
+    rgba(156, 163, 175, 0.2) 50%, 
+    rgba(156, 163, 175, 0.1) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+.dark .animate-shimmer {
+  background: linear-gradient(90deg, 
+    rgba(31, 41, 55, 0.4) 25%, 
+    rgba(55, 65, 81, 0.6) 50%, 
+    rgba(31, 41, 55, 0.4) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Custom glow effect */
+.glow-accent {
+  position: relative;
+}
+.glow-accent::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--accent-glow);
+  z-index: 0;
+  pointer-events: none;
+}
