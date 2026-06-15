@@ -6,7 +6,17 @@
 
 ## 🚀 Key Features
 
-* **AI Prompt Builder**: Select lighting, mood, camera angle, and style parameters to generate syntax-perfect prompt text rules without coding.
+* **AI Prompt Builder**: Select lighting, mood, camera angle, and style parameters to generate syntax-perfect prompt text rules.
+* **Visual Consistency Workflows**: Lockable aesthetic presets directly in the Prompt Builder for:
+  - *Jewelry Photography (Macro & High-Reflectivity)*
+  - *Fashion Catalog (Model & Lighting Uniformity)*
+  - *Cosmetics Advertising (Liquid Drops & Translucency)*
+  - Shows dynamic *Consistency Engineering Checklists* for each style.
+* **AI Video Studio Motion Templates**: specialized presets in the Video Studio that lock optimized settings (Aspect Ratio, Engine Model, Steps, Creativity) and play corresponding loops:
+  - *360° Orbital Spin* (orbital camera rotation around product)
+  - *Cinematic Texture Zoom* (macro push-in on materials)
+  - *Dynamic Fluid Splash* (liquid splash and refraction capture)
+  - *Specular Light Shift* (spotlight transitions revealing reflections)
 * **Product Upload Queue**: Upload transparent product assets to serve as reference constraints for generative models.
 * **Brand Style Guides**: Create swatches, typography mappings, and layout instructions per client campaign.
 * **Centralized Dashboard**: Track credits, active projects, image/video assets, and workspace activities with Recharts analytics.
@@ -75,4 +85,3 @@ npm run build
 # Start the server
 npm run start
 ```
-"# BrandVision-AI" 
